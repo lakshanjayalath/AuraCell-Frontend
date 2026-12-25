@@ -10,6 +10,9 @@ export default function LandingPage() {
       <div>
         <NewArrivals />
       </div>
+      <div>
+        
+      </div>
     </>
   )
 }

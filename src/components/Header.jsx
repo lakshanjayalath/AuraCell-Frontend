@@ -1,83 +1,166 @@
-import React, { useState } from 'react'
-import { BsCart3 } from 'react-icons/bs'
-import { MdMenu } from 'react-icons/md'
-import { Link } from 'react-router-dom'
-import UserData from './UserData';
-import UserDataMobile from './UserDataMobile';
+
+import React, { useState } from "react";
+import { BsCart3 } from "react-icons/bs";
+import { MdMenu, MdClose } from "react-icons/md";
+import { Link } from "react-router-dom";
+
+import UserData from "./UserData";
+import UserDataMobile from "./UserDataMobile";
 
 export default function HomePage() {
+    const [isSideBarOpen, setIsSidebarOpen] = useState(false);
 
-  const [isSideBarOpen, setIsSidebarOpen] = useState(false);
+    const navLinks = [
+        { name: "Home", path: "/" },
+        { name: "Products", path: "/products" },
+        { name: "About", path: "/about" },
+        { name: "Contact", path: "/contact" },
+    ];
 
-  return (
-    <header className='w-full bg-accent h-[100px] text-white px-[40px]'>
-      <div className='w-full h-full flex relative'>
+    return (
+        <header className="sticky top-0 z-50 w-full bg-accent text-white shadow-lg shadow-black/5">
 
-        <a href="/"><img src="/logo.png" className='hidden lg:flex h-full w-[170px] left-0 object-cover absolute' /></a>
+            {/* Main Navbar */}
+            <div className="mx-auto flex h-[85px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
 
-        <div className='lg:hidden w-full relative flex justify-center items-center'>
-          <MdMenu
-            className='absolute left-0 text-3xl'
-            onClick={() => setIsSidebarOpen(true)}
-          />
-          <a href="/"><img src="/logo.png" className='h-full w-[170px] object-cover' /></a>
-        </div>
+                {/* Mobile Menu Button */}
+                <button
+                    onClick={() => setIsSidebarOpen(true)}
+                    className="flex items-center justify-center rounded-xl p-2 text-2xl transition-colors hover:bg-white/10 lg:hidden"
+                    aria-label="Open menu"
+                >
+                    <MdMenu />
+                </button>
 
-        {isSideBarOpen && (
-          <div className="fixed top-0 left-0 w-full h-screen bg-[#00000080] text-secondary z-100">
-            <div className="w-[300px] bg-primary h-full flex flex-col">
-              <div className="lg:hidden h-[100px] w-full bg-accent relative  flex justify-center items-center">
-                <MdMenu
-                  className="absolute left-2 text-white text-3xl"
-                  onClick={() => setIsSidebarOpen(false)}
-                />
-                <img
-                  src="/logo.png"
-                  className="  h-full  w-[170px]   object-cover"
-                />
+                {/* Logo */}
+                <Link
+                    to="/"
+                    className="flex h-full shrink-0 items-center"
+                >
+                    <img
+                        src="/logo.png"
+                        alt="Logo"
+                        className="h-[75px] w-[150px] object-contain sm:w-[170px]"
+                    />
+                </Link>
 
-              </div>
-              <a href="/" className="p-4 border-b border-secondary/10">
-                Home
-              </a>
-              <a href="/products" className="p-4 border-b border-secondary/10">
-                Products
-              </a>
-              <a href="/about" className="p-4 border-b border-secondary/10">
-                About
-              </a>
-              <a href="/contact" className="p-4 border-b border-secondary/10">
-                Contact
-              </a>
-              <a href="/cart" className="p-4 border-b border-secondary/10">
-                Cart
-              </a>
-              <div className=" lg:hidden flex w-[300px] absolute bottom-[20px] left-0  justify-center items-center gap-4">
-                <UserDataMobile />
-              </div>
+                {/* Desktop Navigation */}
+                <nav className="hidden h-full items-center justify-center gap-8 lg:flex">
+                    {navLinks.map((link) => (
+                        <Link
+                            key={link.path}
+                            to={link.path}
+                            className="group relative flex h-full items-center text-sm font-medium tracking-wide text-white/80 transition-colors duration-300 hover:text-white"
+                        >
+                            {link.name}
+
+                            <span className="absolute bottom-6 left-0 h-[2px] w-0 rounded-full bg-primary transition-all duration-300 group-hover:w-full" />
+                        </Link>
+                    ))}
+                </nav>
+
+                {/* Right Actions */}
+                <div className="flex h-full shrink-0 items-center gap-3 sm:gap-5">
+
+                    {/* User Account */}
+                    <div className="hidden items-center lg:flex">
+                        <UserData />
+                    </div>
+
+                    {/* Cart */}
+                    <Link
+                        to="/cart"
+                        aria-label="Shopping cart"
+                        className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-xl transition-all duration-300 hover:border-primary hover:bg-primary hover:text-accent"
+                    >
+                        <BsCart3 />
+                    </Link>
+
+                </div>
             </div>
-          </div>
-        )}
 
-        <div className='hidden h-full lg:flex justify-center items-center w-full text-lg gap-[20px]'>
-          <Link to="/">Home</Link>
-          <Link to="/products">Products</Link>
-          <Link to="/about">About</Link>
-          <Link to="/contact">Contact</Link>
-        </div>
+            {/* Mobile Sidebar */}
+            {isSideBarOpen && (
+                <div
+                    className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm lg:hidden"
+                    onClick={() => setIsSidebarOpen(false)}
+                >
 
-        <div className="h-full hidden lg:flex w-[200px] absolute right-[100px] top-0  justify-end items-center gap-4">
-          <UserData />
-        </div>
+                    {/* Sidebar */}
+                    <aside
+                        className="absolute left-0 top-0 flex h-full w-[300px] max-w-[85%] flex-col bg-white text-secondary shadow-2xl"
+                        onClick={(e) => e.stopPropagation()}
+                    >
 
-        <Link
-          to="/cart"
-          className="h-full absolute right-0 hidden text-3xl lg:flex justify-center items-center"
-        >
-          <BsCart3 />
-        </Link>
+                        {/* Sidebar Header */}
+                        <div className="flex h-[85px] items-center justify-between border-b border-gray-100 bg-accent px-5">
 
-      </div>
-    </header>
-  )
+                            <Link
+                                to="/"
+                                onClick={() => setIsSidebarOpen(false)}
+                            >
+                                <img
+                                    src="/logo.png"
+                                    alt="Logo"
+                                    className="h-[70px] w-[145px] object-contain"
+                                />
+                            </Link>
+
+                            <button
+                                onClick={() => setIsSidebarOpen(false)}
+                                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-2xl text-white transition-colors hover:bg-white/20"
+                                aria-label="Close menu"
+                            >
+                                <MdClose />
+                            </button>
+                        </div>
+
+                        {/* Mobile Navigation */}
+                        <nav className="flex flex-col px-4 py-6">
+
+                            <p className="mb-4 px-3 text-xs font-bold uppercase tracking-[0.2em] text-gray-400">
+                                Menu
+                            </p>
+
+                            {navLinks.map((link) => (
+                                <Link
+                                    key={link.path}
+                                    to={link.path}
+                                    onClick={() => setIsSidebarOpen(false)}
+                                    className="flex items-center justify-between rounded-xl px-4 py-4 text-sm font-semibold transition-all duration-200 hover:bg-primary/10 hover:text-primary"
+                                >
+                                    {link.name}
+
+                                    <span className="text-gray-300">→</span>
+                                </Link>
+                            ))}
+
+                            <div className="my-4 border-t border-gray-100" />
+
+                            <Link
+                                to="/cart"
+                                onClick={() => setIsSidebarOpen(false)}
+                                className="flex items-center gap-4 rounded-xl px-4 py-4 text-sm font-semibold transition-colors hover:bg-primary/10 hover:text-primary"
+                            >
+                                <BsCart3 className="text-xl" />
+                                Shopping Cart
+                            </Link>
+
+                        </nav>
+
+                        {/* Mobile User Account */}
+                        <div className="mt-auto border-t border-gray-100 p-5">
+                            <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-gray-400">
+                                Your Account
+                            </p>
+
+                            <UserDataMobile />
+                        </div>
+
+                    </aside>
+                </div>
+            )}
+
+        </header>
+    );
 }
